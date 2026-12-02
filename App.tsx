@@ -422,6 +422,7 @@ function App() {
                 </View>
                 <View style={styles.customRow}>
                   <TextInput
+                    testID="water-amount"
                     accessibilityLabel="Water amount in US fluid ounces"
                     placeholder="Amount"
                     placeholderTextColor={theme.textSecondary}
@@ -432,7 +433,7 @@ function App() {
                     editable={!busy}
                   />
                   <Text style={styles.unitSuffix}>oz</Text>
-                  <ActionButton compact primary title="Add" theme={theme} onPress={addOtherWater} disabled={busy} />
+                  <ActionButton compact primary title="Add" theme={theme} testID="water-add" onPress={addOtherWater} disabled={busy} />
                 </View>
                 {feedbackSection === 'water' && <EntryFeedback busy={busy} feedback={feedback} theme={theme} styles={styles} />}
               </View>
