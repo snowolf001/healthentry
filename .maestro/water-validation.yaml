@@ -1,0 +1,32 @@
+# Dedicated disposable Android emulator only; no real health records.
+appId: com.cleanutilityapps.healthentry
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Health Entry"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: water-amount
+    direction: DOWN
+- tapOn:
+    id: water-amount
+- eraseText
+- inputText: "0"
+- hideKeyboard
+- tapOn:
+    id: water-add
+- scrollUntilVisible:
+    element:
+      text: "Enter water between 1 and 99 oz."
+    direction: DOWN
+- assertVisible: "Enter water between 1 and 99 oz."
+- tapOn:
+    id: water-amount
+- eraseText
+- inputText: "100"
+- hideKeyboard
+- tapOn:
+    id: water-add
+- assertVisible: "Enter water between 1 and 99 oz."
