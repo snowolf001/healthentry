@@ -30,3 +30,10 @@ appId: com.cleanutilityapps.healthentry
 - tapOn:
     id: water-add
 - assertVisible: "Enter water between 1 and 99 oz."
+- tapOn:
+    id: water-amount
+- eraseText
+- hideKeyboard
+- tapOn:
+    id: water-add
+- assertVisible: "Enter water between 1 and 99 oz."
