@@ -1,0 +1,27 @@
+# Disposable English Android emulator only; never use real health data.
+appId: com.cleanutilityapps.healthentry
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Health Entry"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: other-caffeine
+    direction: DOWN
+- tapOn:
+    id: other-caffeine
+- tapOn: "Caffeine in milligrams"
+- inputText: "0"
+- hideKeyboard
+- tapOn: "Add caffeine"
+- assertVisible: "Enter caffeine between 1 and 1000 mg."
+- tapOn: "Caffeine in milligrams"
+- eraseText
+- inputText: "1001"
+- hideKeyboard
+- tapOn: "Add caffeine"
+- assertVisible: "Enter caffeine between 1 and 1000 mg."
+- tapOn: "Cancel"
+- assertNotVisible: "Caffeine in milligrams"
